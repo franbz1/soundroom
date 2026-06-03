@@ -1,0 +1,542 @@
+{
+  "info": {
+    "_postman_id": "soundroom-api-collection",
+    "name": "Soundroom API",
+    "description": "Complete Postman collection for the Soundroom backend API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Autenticacion",
+      "item": [
+        {
+          "name": "Registrar Usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Perez\",\n  \"fechaNacimiento\": \"1990-05-15\",\n  \"contrasenia\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/autenticacion/registrar",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "autenticacion", "registrar"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"contrasenia\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/autenticacion/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "autenticacion", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reiniciar Contrasenia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"contraseniaNueva\": \"nuevaPassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/autenticacion/reiniciarContrasenia",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "autenticacion", "reiniciarContrasenia"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Salas",
+      "item": [
+        {
+          "name": "Crear Sala",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sala A\",\n  \"sucursalId\": \"sucursal-001\",\n  \"tipo\": \"ESTUDIO_GRABACION\",\n  \"capacidad\": 5,\n  \"descripcion\": \"Sala de grabacion profesional\",\n  \"descripcionPerfil\": \"Ideal para artistas solistas\",\n  \"calificacionMinima\": 4.0,\n  \"precioHora\": 50.00,\n  \"equipamiento\": [\"Microfono condensador\", \"Interface de audio\", \"Monitores\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/salas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "salas"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modificar Sala",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sala A - Actualizada\",\n  \"sucursalId\": \"sucursal-001\",\n  \"tipo\": \"ESTUDIO_GRABACION\",\n  \"capacidad\": 6,\n  \"descripcion\": \"Sala de grabacion profesional actualizada\",\n  \"descripcionPerfil\": \"Ideal para artistas solistas y duetos\",\n  \"calificacionMinima\": 4.5,\n  \"precioHora\": 55.00,\n  \"equipamiento\": [\"Microfono condensador\", \"Interface de audio\", \"Monitores\", \"Auriculares\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/salas/{{salaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "salas", "{{salaId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Salas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/salas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "salas"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener Sala por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/salas/{{salaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "salas", "{{salaId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar Sala",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/salas/{{salaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "salas", "{{salaId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reservas",
+      "item": [
+        {
+          "name": "Crear Reserva",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": \"{{usuarioId}}\",\n  \"salaId\": \"{{salaId}}\",\n  \"productoId\": \"{{productorId}}\",\n  \"fecha\": \"2026-06-15\",\n  \"horaInicio\": \"10:00:00\",\n  \"horaFin\": \"12:00:00\",\n  \"observaciones\": \"Necesito microfono extra\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancelar Reserva",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/{{reservaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas", "{{reservaId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar Calendario Usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/calendario/{{usuarioId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas", "calendario", "{{usuarioId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener Reserva por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/{{reservaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas", "{{reservaId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pagos",
+      "item": [
+        {
+          "name": "Procesar Pago Reserva",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"monto\": 100.00,\n  \"metodoPago\": \"TARJETA_CREDITO\",\n  \"referenciaTransaccion\": \"TXN-123456789\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pagos/reserva/{{reservaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pagos", "reserva", "{{reservaId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar Historial Transacciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pagos/historial/{{usuarioId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pagos", "historial", "{{usuarioId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener Pago por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pagos/{{pagoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pagos", "{{pagoId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Produccion Musical",
+      "item": [
+        {
+          "name": "Iniciar Sesion Produccion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservaId\": \"{{reservaId}}\",\n  \"productorId\": \"{{productorId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produccion/iniciarSesion",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produccion", "iniciarSesion"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar Sesion",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notasProgreso\": \"Se grabaron las primeras 3 pistas\",\n  \"archivosGenerados\": [\"pista1.wav\", \"pista2.wav\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produccion/sesion/{{sesionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produccion", "sesion", "{{sesionId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modificar Precio Hora",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produccion/sesion/{{sesionId}}/precioHora?precio=60.00",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produccion", "sesion", "{{sesionId}}", "precioHora"],
+              "query": [
+                {
+                  "key": "precio",
+                  "value": "60.00"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener Detalle Sesion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produccion/sesion/{{sesionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produccion", "sesion", "{{sesionId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Productores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produccion/productores",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produccion", "productores"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Feedback y Calificaciones",
+      "item": [
+        {
+          "name": "Crear Calificacion Reserva",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"puntuacion\": 5,\n  \"comentario\": \"Excelente servicio y muy buena calidad de sonido\",\n  \"sesionId\": \"{{sesionId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/feedback/reserva/{{reservaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "feedback", "reserva", "{{reservaId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Recuperar Calificaciones Sesion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/feedback/sesion/{{sesionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "feedback", "sesion", "{{sesionId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Responder Calificacion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"respuesta\": \"Gracias por tu calificacion! Nos alegra que hayas disfrutado la sesion.\",\n  \"calificacionId\": \"{{calificacionId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/feedback/calificacion/{{calificacionId}}/respuesta",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "feedback", "calificacion", "{{calificacionId}}", "respuesta"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Panel Administracion",
+      "item": [
+        {
+          "name": "Cargar Metricas Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/dashboard",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "dashboard"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ejecutar Accion Sobre Cuenta",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/cuenta/{{usuarioId}}?accion=ACTIVAR",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "cuenta", "{{usuarioId}}"],
+              "query": [
+                {
+                  "key": "accion",
+                  "value": "ACTIVAR"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Generar Reporte Consolidado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/reporte",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "reporte"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "salaId",
+      "value": "550e8400-e29b-41d4-a716-446655440000",
+      "type": "string"
+    },
+    {
+      "key": "reservaId",
+      "value": "550e8400-e29b-41d4-a716-446655440001",
+      "type": "string"
+    },
+    {
+      "key": "usuarioId",
+      "value": "550e8400-e29b-41d4-a716-446655440002",
+      "type": "string"
+    },
+    {
+      "key": "productorId",
+      "value": "550e8400-e29b-41d4-a716-446655440003",
+      "type": "string"
+    },
+    {
+      "key": "sesionId",
+      "value": "550e8400-e29b-41d4-a716-446655440004",
+      "type": "string"
+    },
+    {
+      "key": "pagoId",
+      "value": "550e8400-e29b-41d4-a716-446655440005",
+      "type": "string"
+    },
+    {
+      "key": "calificacionId",
+      "value": "550e8400-e29b-41d4-a716-446655440006",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "reset-token-123",
+      "type": "string"
+    }
+  ]
+}
